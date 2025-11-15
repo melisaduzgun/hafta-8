@@ -1,0 +1,17 @@
+
+SELECT *
+FROM urunler 
+INNER JOIN kategoriler ON urunler.category_id = kategoriler.category_id
+WHERE (list_price> ( SELECT AVG (list_price) FROM urunler ) )
+ORDER BY list_price
+
+SELECT count(*)
+FROM musteriler
+WHERE (first_name LIKE 'm%a')
+
+SELECT (category_id)
+FROM urunler
+WHERE list_price > 1520;
+
+SELECT AVG(list_price)
+FROM urunler
